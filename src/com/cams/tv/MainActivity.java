@@ -17,8 +17,13 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Collections;
 
 /**
  * Cam's TV on Fire TV: the approved web design, served from the APK's assets on a private https origin
@@ -29,16 +34,43 @@ public class MainActivity extends Activity {
     // Reserved for apps' own assets (the androidx WebViewAssetLoader convention); never reaches the network.
     static final String ORIGIN = "https://appassets.androidplatform.net";
     private static final String PREFIX = ORIGIN + "/web/";
+    // camserver's read-only Glances API, fetched here so the https page never loads http content itself.
+    // Only GET, only /api/4/<plugin>, only this host (cleartext is allowed for it alone in network_security_config).
+    private static final String GLANCES_PREFIX = ORIGIN + "/glances/api/4/";
+    private static final String GLANCES = "http://192.168.0.17:61208/api/4/";
 
     private WebView web;
 
-    @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         Window w = getWindow();
         w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.rgb(0x17, 0x11, 0x0E)));
+    }
 
+    /**
+     * The page exists only while Cam's TV is on screen. Kept in the background, the WebView held about 260 MB on the
+     * 1.7 GB Stick (measured), enough to starve Amazon's launcher, which then showed a black screen. Rebuilding it
+     * from the APK's assets takes about a second, and Home should land on the main screen anyway.
+     */
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (web == null) createWebView();
+    }
+
+    @Override
+    protected void onStop() {
+        if (web != null) {
+            setContentView(new android.view.View(this));
+            web.destroy();
+            web = null;
+        }
+        super.onStop();
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private void createWebView() {
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(0x17, 0x11, 0x0E));
         web.setFocusable(true);
@@ -65,6 +97,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                if (request.getUrl().toString().startsWith(GLANCES_PREFIX)) return glances(request);
                 return asset(request.getUrl());
             }
 
@@ -93,6 +126,40 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Runs on WebView's network thread. */
+    private static WebResourceResponse glances(WebResourceRequest request) {
+        String plugin = request.getUrl().toString().substring(GLANCES_PREFIX.length());
+        if (!"GET".equals(request.getMethod()) || !plugin.matches("[a-z]{2,20}")) return notFound();
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL(GLANCES + plugin).openConnection();
+            c.setInstanceFollowRedirects(false);
+            c.setConnectTimeout(4000);
+            c.setReadTimeout(5000);
+            c.setRequestProperty("Accept", "application/json");
+            int code = c.getResponseCode();
+            if (code != 200) return status(502, "Glances " + code);
+            ByteArrayOutputStream body = new ByteArrayOutputStream();
+            try (InputStream in = c.getInputStream()) {
+                byte[] buf = new byte[16384];
+                for (int n; (n = in.read(buf)) > 0; ) {
+                    body.write(buf, 0, n);
+                    if (body.size() > 4_000_000) return status(502, "Response too large");
+                }
+            }
+            return new WebResourceResponse("application/json", "utf-8", 200, "OK",
+                    Collections.singletonMap("Cache-Control", "no-store"), new ByteArrayInputStream(body.toByteArray()));
+        } catch (IOException e) {
+            return status(504, "camserver unreachable");
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
+
+    private static WebResourceResponse status(int code, String reason) {
+        return new WebResourceResponse("text/plain", "utf-8", code, reason, null, null);
+    }
+
     private static WebResourceResponse notFound() {
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
     }
@@ -114,7 +181,7 @@ public class MainActivity extends Activity {
     public boolean dispatchKeyEvent(KeyEvent e) {
         int code = e.getKeyCode();
         if (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_MENU) {
-            if (e.getAction() == KeyEvent.ACTION_UP) {
+            if (e.getAction() == KeyEvent.ACTION_UP && web != null) {
                 String key = code == KeyEvent.KEYCODE_BACK ? "back" : "menu";
                 web.evaluateJavascript("window.camsRemote&&window.camsRemote('" + key + "')", null);
             }
@@ -124,6 +191,7 @@ public class MainActivity extends Activity {
     }
 
     void showKeyboard() {
+        if (web == null) return;
         web.requestFocus();
         InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
         if (imm != null) imm.showSoftInput(web, InputMethodManager.SHOW_IMPLICIT);
@@ -132,6 +200,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (web == null) return;
         web.onResume();
         web.evaluateJavascript("window.camsResume&&window.camsResume()", null);
     }
@@ -139,14 +208,16 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         // Another app is in front: no screensaver or music behind it.
-        web.evaluateJavascript("window.camsPause&&window.camsPause()", null);
-        web.onPause();
+        if (web != null) {
+            web.evaluateJavascript("window.camsPause&&window.camsPause()", null);
+            web.onPause();
+        }
         super.onPause();
     }
 
     @Override
     protected void onDestroy() {
-        web.destroy();
+        if (web != null) web.destroy();
         super.onDestroy();
     }
 }

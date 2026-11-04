@@ -65,3 +65,42 @@ dialog{background:linear-gradient(145deg,#211711,#120e0b);border-color:rgba(216,
 /* All Apps: a fixed 5-column grid that scrolls, whatever the number of apps (renderAppCards sizes --cols for the short shortcut row). */
 .all-app-grid.many,.all-app-grid.rows{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 .all-app-grid .app-name{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Minimal DVD Video screensaver, colored to match the espresso and champagne home UI. */
+.screensaver{background:radial-gradient(ellipse at 50% 50%,#241913 0%,var(--bg) 44%,#100c0a 100%);transition:opacity .35s,visibility .35s}
+.ambient-orb,.saver-info,.saver-clock,.saver-date,.saver-weather,.saver-credit,.saver-hint,.audio-prompt{display:none!important}
+.dvd-logo{position:absolute;left:80px;top:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:160px;height:74px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;opacity:.92;filter:none;will-change:left,top;color:var(--logo-color,var(--gold))}
+.dvd-word{color:var(--logo-color,var(--gold));font:italic 900 45px/.88 Arial Black,Arial,sans-serif;letter-spacing:-.09em;text-shadow:0 0 12px color-mix(in srgb,var(--logo-color,var(--gold)) 24%,transparent)}
+.dvd-swoosh{width:106px;height:9px;margin-top:-1px;border-bottom:2px solid var(--logo-color,var(--gold));border-radius:0 0 55% 50%;transform:skewX(-27deg)}
+.dvd-video{margin-top:-2px;color:var(--logo-color,var(--gold));font:700 8px/1 Arial,sans-serif;letter-spacing:.31em;text-indent:.31em}
+
+/* Home screen: quiet Apple-like hierarchy with subtle luxury-brown depth. */
+.home-view{justify-content:center;isolation:isolate}
+.home-view:before{content:"";position:absolute;z-index:-1;left:50%;top:47%;width:min(70vw,1050px);height:min(58vh,540px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(113,76,49,.16),rgba(47,31,22,.07) 44%,transparent 72%);filter:blur(7px);pointer-events:none}
+.clock-face{gap:0;padding:28px 42px 32px}
+.home-clock{font:200 clamp(104px,14vw,196px)/.92 Manrope,'Helvetica Neue',Arial,sans-serif;letter-spacing:-.105em;color:#f3eee7;text-shadow:0 14px 54px rgba(0,0,0,.26);font-variant-numeric:tabular-nums}
+.home-date{margin:21px 0 32px;color:#b5a99b;font:400 clamp(14px,1.2vw,18px)/1.35 'DM Sans',Arial,sans-serif;letter-spacing:.025em}
+.weather-block{gap:15px;min-height:68px;padding:12px 21px;border:1px solid rgba(230,211,184,.12);border-radius:18px;background:linear-gradient(140deg,rgba(54,38,29,.48),rgba(24,18,14,.56));box-shadow:0 15px 46px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.035);backdrop-filter:blur(18px)}
+.weather-icon{color:#cdb18a;font-size:27px}.weather-block>strong{color:#eee5d9;font:300 27px Manrope,Arial,sans-serif;letter-spacing:-.04em}
+.weather-description{gap:4px}.weather-description b{color:#e6ddd1;font-size:12px;font-weight:500;letter-spacing:.015em}.weather-description small{color:#a99680;font-size:10px}.weather-credit{color:#7e7062;font-size:8px}
+.topbar{height:48px}.brand{gap:10px;font-size:12px;letter-spacing:.18em}.brand-mark{width:31px;height:31px;font-size:15px}
+.top-actions{gap:8px}.top-button{gap:8px;padding:9px 13px;border-color:rgba(230,211,184,.1);border-radius:999px;background:rgba(30,22,17,.58);color:#d8cec2;font-size:10px;letter-spacing:.025em}.top-button-icon{color:#c9ab80;font-size:14px}.icon-button{width:34px;height:34px;border-color:rgba(230,211,184,.12);background:rgba(30,22,17,.58);color:#d4b98e}
+.top-button:hover,.top-button:focus-visible,.icon-button:focus-visible{border-color:rgba(213,185,143,.55);background:rgba(60,42,30,.68);box-shadow:0 0 0 2px rgba(199,167,121,.16)}
+.home-view .footer{color:#76695d;font-size:8px;letter-spacing:.17em;opacity:.72}
+/* Keep the same restrained surfaces on the server page and app collection. */
+.server-title-row .status-pill{padding:6px 11px;border-color:rgba(200,174,138,.17);background:rgba(200,174,138,.07);color:#cfb58e}
+.stat-card,.detail-card{border-color:rgba(230,211,184,.1);background:linear-gradient(145deg,rgba(43,31,24,.72),rgba(24,18,14,.8));box-shadow:0 14px 42px rgba(0,0,0,.16)}
+
+/* App library controls: launch and favourite actions stay distinct for the TV remote. */
+.app-grid .app-card{position:relative;min-width:0;min-height:155px;padding:0;overflow:hidden;border-color:rgba(230,211,184,.1);background:linear-gradient(145deg,rgba(48,34,27,.75),rgba(25,18,14,.84));box-shadow:0 16px 46px rgba(0,0,0,.18);transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.app-grid .app-card:hover,.app-grid .app-card:focus-within{transform:translateY(-2px);border-color:rgba(213,185,143,.42);background:linear-gradient(145deg,rgba(61,43,33,.88),rgba(29,21,16,.92));box-shadow:0 20px 52px rgba(0,0,0,.24),0 0 0 1px rgba(199,167,121,.12)}
+.app-launch{display:flex;width:100%;height:100%;min-height:inherit;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px;border:0;background:transparent;color:var(--cream);text-align:left;cursor:pointer;outline:none}
+.app-launch:focus-visible{outline:2px solid rgba(213,185,143,.76);outline-offset:-4px;border-radius:inherit}
+.app-grid .app-logo{width:44px;height:44px;border:1px solid rgba(230,211,184,.1);border-radius:14px;background:linear-gradient(145deg,#4a382b,#30231c);box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.app-name{font-size:clamp(16px,1.5vw,20px);letter-spacing:-.025em}.app-hint{color:#ad9e8d;font-size:11px}
+.favorite-toggle{position:absolute;top:11px;right:11px;display:grid;width:34px;height:34px;place-items:center;border:1px solid rgba(230,211,184,.13);border-radius:50%;background:rgba(23,17,14,.62);color:#d0b48b;font-size:19px;line-height:1;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.favorite-toggle:hover,.favorite-toggle:focus-visible{transform:scale(1.06);border-color:rgba(213,185,143,.62);background:rgba(75,51,35,.8);outline:none;box-shadow:0 0 0 2px rgba(199,167,121,.16)}
+.app-card .app-hint{padding-right:28px}.app-grid.many .app-card{min-height:128px}.app-grid.many .app-launch{padding:18px}.app-grid.many .favorite-toggle{top:8px;right:8px;width:30px;height:30px}
+.wifi-dialog{width:min(470px,84vw);padding:0;overflow:hidden}.wifi-dialog-content{padding:27px}.wifi-dialog .dialog-copy{margin:14px 0 20px}.wifi-dialog .qr-result{width:max-content;max-width:100%;margin:0 auto;padding:17px 20px}.wifi-dialog #qr-code canvas,.wifi-dialog #qr-code img{width:224px;height:224px}.wifi-dialog .privacy-note{margin:17px 0 0;text-align:center}
+.home-clock{font-variant-numeric:tabular-nums;text-shadow:0 18px 64px rgba(0,0,0,.3)}.weather-block{transition:transform .22s ease,border-color .22s ease}.weather-block:hover{transform:translateY(-1px);border-color:rgba(230,211,184,.2)}/* Fire TV Stick memory: real-time blur makes the WebView keep extra GPU layers (measured on the Stick), and the surfaces are near-opaque anyway. */
+*,*::before,*::after,dialog::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.home-view:before{filter:none!important}

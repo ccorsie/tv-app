@@ -6,21 +6,15 @@ Cam's TV home screen for the Fire TV Stick 4K Plus (AFTMA08C15, Fire OS 8.1.8.5)
 
 ## What's in it
 
-- Main screen: clock, date and Aberdeen weather (Open-Meteo, every 15 min). Down → apps; Up / Back → main screen.
-- Apps shown below the main screen: NordVPN, SmartTube, Cinema HQ and Apple Music. A shortcut appears only
-  when the app is installed, enabled and launchable. Cinema HQ is discovered by its installed app label; no
-  package name is guessed. All Apps opens a separate list of every launchable installed app. Nothing is ever installed or removed.
-- Wi-Fi QR: network details are prefilled and its QR is generated on the TV with bundled qrcodejs; nothing is sent anywhere. Fire TV's keyboard offers "type on
-  your phone" (an Amazon service); type on the TV instead if you'd rather not use it for a Wi-Fi password.
-- Cams Server: the supplied static identity; live metrics stay blank because `CONFIG.dashboardUrl` in
-  `assets/web/app.js` is empty, so no request is ever made to the server. Setting it to a plain `http://` LAN URL
-  also needs a cleartext exception (the app ships `usesCleartextTraffic="false"`).
-- Screensaver: in-app, low brightness, foreground only (default 10 min, in Home Settings); a local original ambient-jazz loop starts automatically. The retro TV logo bounces around the screen.
+- Main screen: a minimal, Apple-inspired layout in espresso brown, cream and champagne, with clock, date and Aberdeen weather (Open-Meteo, every 15 min). Down → apps; Up / Back → main screen.
+- Apps shown below the main screen: favourites are stored on this Fire TV and can be added or removed from each app card in All Apps. Only installed, enabled and launchable apps appear. NordVPN, SmartTube, Cinema HQ and Apple Music are included when present; Cinema HQ is discovered by its installed app label. Nothing is installed or removed by Cam's TV.
+- Wi-Fi QR: opens a fixed QR for the saved network immediately. The code is generated on the TV with bundled qrcodejs; network fields are not editable in the app, and nothing is sent to a server. Anyone who scans the code can join the network.- Cams Server: read-only Glances API at http://192.168.0.17:61208, refreshed every 10 seconds. It reads CPU, memory, root storage, uptime, system identity and container statuses with GET requests; it does not query the process list or make changes. Cleartext traffic is allowed only to this server IP. Live access still needs verification on the Fire Stick.
+- Screensaver: after the idle delay (10 min by default), the screen shows only a bouncing DVD Video mark on the same espresso/champagne palette; no clock, weather or help text. An original local jazz/chill-house loop starts automatically and can be muted or disabled in Home Settings.
 - Remote: D-pad moves focus; OK activates, toggles a checkbox, steps through a dropdown, or opens the keyboard on a
   text field; Back closes a panel or returns to the main screen; Menu opens Home Settings.
 - TV Input: explains that the app can't switch the LG's inputs (see below).
 
-Fonts (DM Sans, Manrope; SIL OFL) and the QR library are bundled: the only network calls are Open-Meteo.
+Fonts (DM Sans, Manrope; SIL OFL), the QR library and the audio loop are bundled. Network access is used for Open-Meteo weather and read-only Glances data on the LAN.
 
 ## Permissions
 
@@ -50,9 +44,7 @@ Cam's TV can't select HDMI inputs. To have the TV come up on the Fire Stick's in
 
 ## Fire TV's own screensaver
 
-Fire TV's screensaver starts after 5 minutes (as found on this Stick), before the in-app one at 10. To see Cam's TV's
-screensaver, raise Fire TV's (Settings → Display & Sounds → Screensaver → Start Time) above the app's, or lower the
-app's delay in Home Settings.
+- [ ] Set Fire TV Screensaver → Start Time → Never, so Amazon screensaver does not cover the app. Cam's TV still starts its own screensaver after the app idle delay.
 
 ## Building
 
