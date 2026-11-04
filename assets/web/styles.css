@@ -30,3 +30,35 @@
 .app-grid.many{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:14px}.app-grid.many .app-card{min-height:120px;padding:18px}.app-grid.many .app-name{font-size:17px}.app-grid.rows .app-card{min-height:96px;padding:14px 16px}
 .apps-empty{margin:0 0 5vh;color:var(--muted);font-size:13px}.apps-empty[hidden]{display:none}
 .wifi-dialog form>label[hidden]{display:none}
+
+/* Espresso and champagne finish: quieter surfaces, softened edges and restrained glass. */
+:root{--bg:#100c0a;--cream:#f1ece5;--muted:#ad967d;--gold:#c7a779;--line:rgba(216,190,153,.16);--focus:#d4b98e}
+html,body{background:#100c0a;color:var(--cream)}
+body{background:radial-gradient(ellipse at 50% 8%,rgba(116,75,44,.2),transparent 48%),linear-gradient(145deg,#100c0a 0%,#1a110d 52%,#0e0b09 100%)}
+.shell{padding:3.4vh 5.2vw 2.6vh}
+.brand{font-size:13px;letter-spacing:.2em}.brand-mark{border-color:#c7a77965;color:#d6bd97;background:#c7a7790a}
+.top-button,.back-button,.action-button,.apps-tools{background:linear-gradient(145deg,#261a14dd,#19120fdd);backdrop-filter:blur(12px)}
+.icon-button,.top-button,.back-button,.wifi-button,.action-button{border-radius:12px}
+.stat-card,.detail-card,.app-card{border-color:rgba(216,190,153,.12);background:linear-gradient(145deg,rgba(48,32,23,.88),rgba(25,18,14,.94));box-shadow:0 18px 55px rgba(0,0,0,.22)}
+.stat-card,.detail-card{border-radius:18px}
+.app-card{border-radius:20px}.app-card:hover,.app-card:focus-visible{background:linear-gradient(145deg,#38271c,#211711)}
+.apps-tools{border-radius:16px;border-color:rgba(216,190,153,.12)}
+.wifi-button,.generate-button{border-radius:12px}.generate-button{background:linear-gradient(120deg,#d5bf9a,#b99666);border-color:#d5bf9a}
+dialog{background:linear-gradient(145deg,#211711,#120e0b);border-color:rgba(216,190,153,.23);border-radius:22px}
+.home-clock{text-shadow:0 12px 52px rgba(0,0,0,.36);letter-spacing:-.095em}
+.home-date{color:#c1b3a3;letter-spacing:.025em}
+.app-heading-actions{display:flex;align-items:center;gap:10px}.secondary-button{color:#d4c3ad;border-color:rgba(216,190,153,.2)}
+.all-app-grid{max-height:65vh;overflow:auto;padding:4px 4px 12px;margin-bottom:2vh;scrollbar-color:#775b40 transparent}
+.all-app-grid .app-card{min-height:112px}
+/* A dim, vintage television wordmark follows the classic corner-bouncing DVD screensaver. */
+.dvd-logo{left:80px;top:160px;gap:0;width:236px;height:132px;padding:16px 14px 12px;border:2px solid var(--logo-color,#a17d53);border-radius:18px;background:linear-gradient(145deg,#23170fef,#100d0bed);box-shadow:0 0 22px color-mix(in srgb,var(--logo-color,#a17d53) 18%,transparent),inset 0 0 0 2px rgba(255,228,184,.07);opacity:.78;filter:none}
+.retro-aerial{position:absolute;left:34px;right:34px;top:-21px;height:22px}
+.retro-aerial i{position:absolute;bottom:0;width:2px;height:22px;background:var(--logo-color,#a17d53);transform-origin:bottom center;opacity:.8}
+.retro-aerial i:first-child{left:36%;transform:rotate(-34deg)}.retro-aerial i:last-child{right:36%;transform:rotate(34deg)}
+.retro-screen{position:relative;display:flex;flex:1;height:100%;flex-direction:column;justify-content:center;align-items:center;border:2px solid var(--logo-color,#a17d53);border-radius:13px;background:radial-gradient(ellipse at 50% 20%,#47301d,#17110d 72%);box-shadow:inset 0 0 18px rgba(0,0,0,.55);overflow:hidden}
+.retro-screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(226,193,143,.045) 5px);pointer-events:none}
+.retro-cams{color:#d2b58a;font:700 15px Georgia,serif;letter-spacing:.2em;text-shadow:0 0 8px color-mix(in srgb,var(--logo-color,#a17d53) 35%,transparent)}
+.retro-tv{margin-top:-5px;color:var(--logo-color,#a17d53);font:900 43px/1 Arial,sans-serif;letter-spacing:.13em;text-shadow:0 0 10px color-mix(in srgb,var(--logo-color,#a17d53) 28%,transparent)}
+.retro-knobs{width:14px;display:flex;flex-direction:column;align-items:center;gap:8px;margin-left:9px}.retro-knobs i{display:block;width:7px;height:7px;border:1px solid var(--logo-color,#a17d53);border-radius:50%;background:#3a281a}
+@media(max-width:700px){.app-heading-actions{gap:5px}.app-heading-actions .back-button{padding:8px}.dvd-logo{transform:scale(.82);transform-origin:top left}}
+@media(prefers-reduced-motion:reduce){.dvd-logo{box-shadow:none}}

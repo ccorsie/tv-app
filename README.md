@@ -9,13 +9,13 @@ Cam's TV home screen for the Fire TV Stick 4K Plus (AFTMA08C15, Fire OS 8.1.8.5)
 - Main screen: clock, date and Aberdeen weather (Open-Meteo, every 15 min). Down → apps; Up / Back → main screen.
 - Apps shown below the main screen: NordVPN, SmartTube, Cinema HQ and Apple Music. A shortcut appears only
   when the app is installed, enabled and launchable. Cinema HQ is discovered by its installed app label; no
-  package name is guessed. Nothing is ever installed or removed.
-- Wi-Fi QR: made on the TV with the bundled qrcodejs; nothing is sent anywhere. Fire TV's keyboard offers "type on
+  package name is guessed. All Apps opens a separate list of every launchable installed app. Nothing is ever installed or removed.
+- Wi-Fi QR: network details are prefilled and its QR is generated on the TV with bundled qrcodejs; nothing is sent anywhere. Fire TV's keyboard offers "type on
   your phone" (an Amazon service); type on the TV instead if you'd rather not use it for a Wi-Fi password.
 - Cams Server: the supplied static identity; live metrics stay blank because `CONFIG.dashboardUrl` in
   `assets/web/app.js` is empty, so no request is ever made to the server. Setting it to a plain `http://` LAN URL
   also needs a cleartext exception (the app ships `usesCleartextTraffic="false"`).
-- Screensaver: in-app, low brightness, foreground only (default 10 min, in Home Settings).
+- Screensaver: in-app, low brightness, foreground only (default 10 min, in Home Settings); a local original ambient-jazz loop starts automatically. The retro TV logo bounces around the screen.
 - Remote: D-pad moves focus; OK activates, toggles a checkbox, steps through a dropdown, or opens the keyboard on a
   text field; Back closes a panel or returns to the main screen; Menu opens Home Settings.
 - TV Input: explains that the app can't switch the LG's inputs (see below).
