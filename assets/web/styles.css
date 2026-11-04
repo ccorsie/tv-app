@@ -27,5 +27,6 @@
 .app-card:focus{transform:translateY(-2px);border-color:var(--focus);background:linear-gradient(145deg,#33271b,#241913);box-shadow:0 0 0 2px #C5A47780}
 .settings-row select:focus,.settings-row input:focus,.wifi-dialog input:focus,.wifi-dialog select:focus{outline:2px solid #C5A47799;outline-offset:2px}
 .brand{cursor:default}
-.app-grid.many{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.app-grid.many .app-card{min-height:120px;padding:18px}
+.app-grid.many{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:14px}.app-grid.many .app-card{min-height:120px;padding:18px}.app-grid.many .app-name{font-size:17px}.app-grid.rows .app-card{min-height:96px;padding:14px 16px}
 .apps-empty{margin:0 0 5vh;color:var(--muted);font-size:13px}.apps-empty[hidden]{display:none}
+.wifi-dialog form>label[hidden]{display:none}

@@ -51,7 +51,7 @@ final class AppBridge {
                 }
             }
             if (settingsIntent() != null) {
-                out.put(new JSONObject().put("name", "Fire TV Settings").put("hint", "Network, display and apps")
+                out.put(new JSONObject().put("name", "Settings").put("hint", "Fire TV network, display, apps")
                         .put("mark", "⚙").put("id", "settings"));
             }
         } catch (JSONException ignored) {
