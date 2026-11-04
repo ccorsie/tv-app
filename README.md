@@ -7,13 +7,12 @@ Cam's TV home screen for the Fire TV Stick 4K Plus (AFTMA08C15, Fire OS 8.1.8.5)
 ## What's in it
 
 - Main screen: a minimal, Apple-inspired layout in espresso brown, cream and champagne, with clock, date and Aberdeen weather (Open-Meteo, every 15 min). A subtle home-server status opens the dashboard; Now Playing reopens the last app you used. Down → apps; Up / Back → main screen.
-- Apps shown below the main screen: favourites are stored on this Fire TV and can be added or removed from each app card in All Apps. Only installed, enabled and launchable apps appear. NordVPN, SmartTube, Cinema HQ and Apple Music are included when present; Cinema HQ is discovered by its installed app label. Nothing is installed or removed by Cam's TV.
+- Apps shown below the main screen: installed package icons appear in a clean TV-style grid. Select an app to open it; press and hold to add or remove it from favourites.
 - Wi-Fi QR: opens a fixed QR for the saved network immediately. The code is generated on the TV with bundled qrcodejs; network fields are not editable in the app, and nothing is sent to a server. Anyone who scans the code can join the network.
 - Cams Server: read-only Glances API at http://192.168.0.17:61208, refreshed every 10 seconds. It reads CPU, memory, root storage, uptime, system identity and container statuses with GET requests; it does not query the process list or make changes. The page has a manual refresh, last successful update time and a clear offline or authentication message. Cleartext traffic is allowed only to this server IP. Live access still needs verification on the Fire Stick.
-- Screensaver: after the idle delay (10 min by default), the screen shows only a bouncing CAM'S TV wordmark on the same espresso/champagne palette; no clock, weather or help text. An original local jazz/chill-house loop starts automatically and can be muted or disabled in Home Settings.
+- Screensaver: after the idle delay (10 min by default), a low-brightness CAM'S TV mark bounces over a black OLED-friendly background. The logo moves and shifts among muted champagne tones; no other content is shown. An original local jazz/chill-house loop starts automatically and can be muted or disabled in Home Settings.
 - Remote: D-pad moves focus; OK activates, toggles a checkbox, steps through a dropdown, or opens the keyboard on a
   text field; Back closes a panel or returns to the main screen; Menu opens Home Settings.
-- Fire TV Settings: the home-screen shortcut opens the device settings using the standard Android settings intent.
 
 Fonts (DM Sans, Manrope; SIL OFL), the QR library and the audio loop are bundled. Network access is used for Open-Meteo weather and read-only Glances data on the LAN.
 

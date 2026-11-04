@@ -137,3 +137,27 @@ dialog{background:linear-gradient(145deg,#211711,#120e0b);border-color:rgba(216,
 .app-options-dialog{width:min(440px,78vw);padding:0;border-color:rgba(238,218,190,.22);border-radius:26px;background:linear-gradient(145deg,rgba(53,39,30,.98),rgba(24,18,15,.99));box-shadow:0 28px 90px rgba(0,0,0,.6),inset 0 1px rgba(255,250,240,.1)}.app-options-content{padding:28px}.app-options-dialog .dialog-head h2{color:#fff8ef;font-size:26px}.app-options-dialog .dialog-copy{margin:16px 0 22px;color:#c8b9a7}.app-option-action{width:100%;min-height:52px;padding:14px 18px;border:1px solid rgba(226,199,159,.5);border-radius:15px;background:linear-gradient(135deg,#d6c09d,#b89565);color:#1c1510;font-size:15px;font-weight:650;text-align:center;cursor:pointer}.app-option-action:focus-visible,.app-option-action:hover{outline:2px solid #f1dfc2;outline-offset:3px}.app-options-dialog .settings-footer{margin-top:18px;color:#a99986}
 @media(max-width:1000px){.app-grid,.app-grid.many,.app-grid.rows,.all-app-grid.many,.all-app-grid.rows{grid-template-columns:repeat(4,minmax(0,1fr))!important}.app-grid .app-card{aspect-ratio:1.05/1}}
 @media(max-width:700px){.app-grid,.app-grid.many,.app-grid.rows,.all-app-grid.many,.all-app-grid.rows{grid-template-columns:repeat(3,minmax(0,1fr))!important}.app-grid .app-card{aspect-ratio:.95/1;border-radius:18px}.app-launch{padding:12px}.app-grid .app-logo{border-radius:17px}}
+/* Installed package artwork fills the app tiles; keep a typographic fallback if an icon is unavailable. */
+.app-grid .app-logo.has-icon{overflow:hidden;border:0;background:transparent;box-shadow:0 10px 24px rgba(0,0,0,.22)}.app-grid .app-logo.has-icon img{display:block;width:100%;height:100%;object-fit:contain;border-radius:23%}
+/* A quieter, more polished Cam's TV palette across every screen. */
+:root{--muted:#b4a48e;--gold:#ccb28a;--line:rgba(218,195,162,.14);--focus:#dbc49e}
+body{background:radial-gradient(ellipse at 18% 16%,rgba(117,79,53,.18),transparent 34%),linear-gradient(125deg,#16110e,#211812 55%,#17110e)}
+.topbar .top-button,.icon-button,.back-button,.action-button,.wifi-button{border-color:rgba(231,213,185,.13);background:linear-gradient(145deg,rgba(90,69,54,.3),rgba(31,23,19,.76));box-shadow:inset 0 1px rgba(255,248,236,.07),0 8px 20px rgba(0,0,0,.14)}
+.stat-card,.detail-card,.weather-block,.apps-tools,.app-grid .app-card{border-color:rgba(231,213,185,.14);background:linear-gradient(145deg,rgba(87,65,49,.3),rgba(30,23,19,.75));box-shadow:inset 0 1px rgba(255,248,236,.08),0 16px 38px rgba(0,0,0,.22)}
+.dialog-head h2,.app-heading h1,.server-heading h1{color:#f7f0e7}.footer{color:#928374}
+/* OLED saver: black pixels stay off, the only image is dim and continuously moves. */
+.screensaver{background:#000!important;opacity:0;transition:opacity .35s,visibility .35s}.screensaver.active{opacity:1}
+.dvd-logo{opacity:.24!important;filter:none!important;box-shadow:none!important;text-shadow:none!important}
+.dvd-word,.dvd-video{color:var(--logo-color,#786447)!important;text-shadow:none!important}.dvd-swoosh{border-bottom-width:1px!important;opacity:.82}
+/* Keep app sections inside their own vertical lanes so grids cannot collide with controls or footers. */
+.apps-view,.all-apps-view{min-height:0;overflow:hidden}
+.apps-view .app-heading,.all-apps-view .app-heading{flex:0 0 auto;min-width:0;margin:1.4vh 0 2vh}
+.apps-view .app-grid,.all-apps-view .app-grid{flex:1 1 auto;min-height:0;align-content:start;align-items:start;grid-auto-rows:max-content;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin:0;padding:4px 5px 10px}
+.apps-view .app-card,.all-apps-view .app-card{min-width:0;min-height:0;aspect-ratio:1.18/1}
+.apps-view .app-launch,.all-apps-view .app-launch{min-width:0;min-height:0;height:100%;padding:clamp(10px,1.4vw,18px)}
+.apps-view .apps-tools{flex:0 0 auto;margin:12px 0 8px;padding:12px 18px}
+.apps-view>.footer,.all-apps-view>.footer{flex:0 0 auto;margin-top:0}
+.apps-view .app-grid.many,.apps-view .app-grid.rows,.all-apps-view .app-grid.many,.all-apps-view .app-grid.rows{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:1000px){.apps-view .app-grid.many,.apps-view .app-grid.rows,.all-apps-view .app-grid.many,.all-apps-view .app-grid.rows{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:700px){.apps-view .app-grid.many,.apps-view .app-grid.rows,.all-apps-view .app-grid.many,.all-apps-view .app-grid.rows{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-height:700px){.apps-view .app-heading,.all-apps-view .app-heading{margin:1vh 0 1.2vh}.apps-view .apps-tools{margin:7px 0 4px;padding:8px 12px}.apps-view .app-card,.all-apps-view .app-card{aspect-ratio:1.25/1}.apps-view .app-grid,.all-apps-view .app-grid{gap:12px}}

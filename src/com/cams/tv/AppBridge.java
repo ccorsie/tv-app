@@ -5,8 +5,12 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.provider.Settings;
 import android.webkit.JavascriptInterface;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.util.Base64;
+import java.io.ByteArrayOutputStream;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -51,8 +55,7 @@ final class AppBridge {
                 }
                 for (int i = 3; i < app.length; i++) {
                     if (launchIntent(app[i]) == null) continue;
-                    out.put(new JSONObject().put("name", app[0]).put("hint", app[1])
-                            .put("mark", app[2]).put("id", app[i]));
+                    out.put(appItem(app[0], app[1], app[2], app[i]));
                     break;
                 }
             }
@@ -81,8 +84,7 @@ final class AppBridge {
                 String pkg = entry.getValue();
                 String label = entry.getKey().substring(0, entry.getKey().indexOf('\u0000'));
                 discoveredAllPackages.add(pkg);
-                out.put(new JSONObject().put("name", label).put("hint", "Installed app")
-                        .put("mark", markFor(label)).put("id", pkg));
+                out.put(appItem(label, "Installed app", markFor(label), pkg));
             }
         } catch (JSONException ignored) {
             // Values are plain strings; cannot happen.
@@ -109,22 +111,36 @@ final class AppBridge {
         }
     }
 
-    /** Open the device Settings app when the Fire TV exposes the standard Android settings intent. */
-    @JavascriptInterface
-    public boolean openFireTvSettings() {
-        try {
-            activity.startActivity(new Intent(Settings.ACTION_SETTINGS));
-            return true;
-        } catch (ActivityNotFoundException | SecurityException e) {
-            return false;
-        }
-    }
+    
 
     @JavascriptInterface
     public void showKeyboard() {
         activity.runOnUiThread(activity::showKeyboard);
     }
 
+    private JSONObject appItem(String name, String hint, String mark, String packageName) throws JSONException {
+        return new JSONObject().put("name", name).put("hint", hint).put("mark", mark)
+                .put("id", packageName).put("icon", iconDataUri(packageName));
+    }
+
+    /** Render the installed launcher icon into a small local data URI for the WebView app tiles. */
+    private String iconDataUri(String packageName) {
+        Bitmap bitmap = null;
+        try {
+            Drawable drawable = pm.getApplicationIcon(packageName);
+            int size = 96;
+            bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+            drawable.setBounds(0, 0, size, size);
+            drawable.draw(new Canvas(bitmap));
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)) return "";
+            return "data:image/png;base64," + Base64.encodeToString(output.toByteArray(), Base64.NO_WRAP);
+        } catch (Exception ignored) {
+            return "";
+        } finally {
+            if (bitmap != null) bitmap.recycle();
+        }
+    }
     private void addCinemaIfInstalled(JSONArray out, String[] app) throws JSONException {
         Intent leanback = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
         Intent launcher = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
@@ -136,8 +152,7 @@ final class AppBridge {
             if (!normalized.equals("cinemahq") && !normalized.startsWith("cinemahq")) continue;
             if (launchIntent(pkg) == null) continue;
             discoveredCinemaPackages.add(pkg);
-            out.put(new JSONObject().put("name", app[0]).put("hint", app[1])
-                    .put("mark", app[2]).put("id", pkg));
+            out.put(appItem(app[0], app[1], app[2], pkg));
             return;
         }
     }
