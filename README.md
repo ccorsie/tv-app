@@ -7,9 +7,9 @@ Cam's TV home screen for the Fire TV Stick 4K Plus (AFTMA08C15, Fire OS 8.1.8.5)
 ## What's in it
 
 - Main screen: clock, date and Aberdeen weather (Open-Meteo, every 15 min). Down → apps; Up / Back → main screen.
-- Apps: a shortcut appears only when that app is installed, enabled and has a launch entry (`AppBridge.APPS`:
-  YouTube, Apple Music, Jellyfin, BBC iPlayer, Netflix, Prime Video, Disney+, Apple TV, Spotify, Plex), plus Fire TV
-  Settings. Nothing is ever installed or removed.
+- Apps shown below the main screen: NordVPN, SmartTube, Cinema HQ and Apple Music. A shortcut appears only
+  when the app is installed, enabled and launchable. Cinema HQ is discovered by its installed app label; no
+  package name is guessed. Nothing is ever installed or removed.
 - Wi-Fi QR: made on the TV with the bundled qrcodejs; nothing is sent anywhere. Fire TV's keyboard offers "type on
   your phone" (an Amazon service); type on the TV instead if you'd rather not use it for a Wi-Fi password.
 - Cams Server: the supplied static identity; live metrics stay blank because `CONFIG.dashboardUrl` in
@@ -32,15 +32,11 @@ Fonts (DM Sans, Manrope; SIL OFL) and the QR library are bundled: the only netwo
 ## Getting back to Amazon Home
 
 - Hold Home on the remote: from Cam's TV it goes to Amazon Home; hold it again on Amazon Home to come back.
-- Or press Home twice, about a second apart.
+- Home on Fire's double-press escape is switched off: a double press left the screen black once (cause not
+  confirmed), so each Home press simply returns to Cam's TV.
 - To turn the redirect off: open Home on Fire (Your Apps, or hold Menu) and switch off *Replace Home button*.
-- To remove it completely (from a computer):
-  ```
-  adb shell settings delete secure enabled_accessibility_services
-  adb uninstall io.github.toolicious.homeonfire
-  ```
-  (No other accessibility service was enabled before; if you add one later, remove only Home on Fire's entry.)
-  Amazon's launcher was never disabled or changed, so it is the Home button again right away.
+- To remove it completely, turn off *Replace Home button* first, then uninstall Home on Fire from Fire TV
+  Settings → Applications → Manage Installed Applications. Amazon's launcher remains enabled.
 
 ## LG C5: starting on the Fire TV input
 

@@ -4,25 +4,22 @@
     android:versionCode="1"
     android:versionName="1.0.0">
 
-    <!-- Open-Meteo weather (and a read-only dashboard endpoint, only if one is ever configured). -->
+    <!-- Open-Meteo weather only. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Android 11+ package visibility: only the shortcut apps (AppBridge.APPS) and the Settings screen. -->
+    <!-- Limit package visibility to the four requested shortcut apps and TV/phone launcher entries. -->
     <queries>
-        <package android:name="com.amazon.firetv.youtube" />
-        <package android:name="com.google.android.youtube.tv" />
+        <package android:name="com.nordvpn.android" />
+        <package android:name="com.teamsmart.videomanager.tv" />
+        <package android:name="org.smarttube.beta" />
         <package android:name="com.apple.android.music" />
-        <package android:name="org.jellyfin.androidtv" />
-        <package android:name="bbc.iplayer.android" />
-        <package android:name="com.netflix.ninja" />
-        <package android:name="com.amazon.firebat" />
-        <package android:name="com.amazon.avod" />
-        <package android:name="com.disney.disneyplus" />
-        <package android:name="com.apple.atve.amazon.appletv" />
-        <package android:name="com.spotify.tv.android" />
-        <package android:name="com.plexapp.android" />
         <intent>
-            <action android:name="android.settings.SETTINGS" />
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
         </intent>
     </queries>
 
@@ -37,8 +34,7 @@
         android:usesCleartextTraffic="false"
         android:theme="@style/CamsTV">
 
-        <!-- A regular TV app, deliberately without CATEGORY_HOME: Amazon's launcher stays the system home screen.
-             No resumeWhilePausing (on Fire OS it leaves focus on the paused launcher and drops remote keys). -->
+        <!-- A regular TV app, without CATEGORY_HOME: Amazon's launcher remains system home. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

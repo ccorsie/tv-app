@@ -4,66 +4,96 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.webkit.JavascriptInterface;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/**
- * What the page may ask of Android: which shortcut apps are installed and launchable, and to open one of them.
- * Only packages in {@link #APPS} can be opened, so the page can't start arbitrary components.
- * Nothing here installs, removes or changes an app.
- */
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+
+/** TV app shortcuts that are installed, enabled and launchable. This bridge never installs or removes apps. */
 final class AppBridge {
-    /** name, hint, mark, then the package names that app ships under on Fire TV (first launchable wins). */
+    /** App label, hint, mark, then known Fire TV package names (first launchable wins). */
     private static final String[][] APPS = {
-            {"YouTube", "Ad-free with YouTube Premium", "▶", "com.amazon.firetv.youtube", "com.google.android.youtube.tv"},
+            {"NordVPN", "Secure your connection", "◉", "com.nordvpn.android"},
+            {"SmartTube", "Ad-free YouTube player", "▶", "com.teamsmart.videomanager.tv", "org.smarttube.beta"},
+            {"Cinema HQ", "Open Cinema HQ", "▶"},
             {"Apple Music", "Listen to your music", "♫", "com.apple.android.music"},
-            {"Jellyfin", "Your media server", "◈", "org.jellyfin.androidtv"},
-            {"BBC iPlayer", "Live and on demand", "◉", "bbc.iplayer.android"},
-            {"Netflix", "Films and series", "N", "com.netflix.ninja"},
-            {"Prime Video", "Films and series", "▷", "com.amazon.firebat", "com.amazon.avod"},
-            {"Disney+", "Films and series", "✦", "com.disney.disneyplus"},
-            {"Apple TV", "Films and series", "◆", "com.apple.atve.amazon.appletv"},
-            {"Spotify", "Music and podcasts", "♪", "com.spotify.tv.android"},
-            {"Plex", "Your media", "›", "com.plexapp.android"},
     };
 
     private final MainActivity activity;
     private final PackageManager pm;
+    private final Set<String> discoveredCinemaPackages = new HashSet<>();
+    private final Set<String> discoveredAllPackages = new HashSet<>();
 
     AppBridge(MainActivity activity) {
         this.activity = activity;
         this.pm = activity.getPackageManager();
     }
 
-    /** JSON list of the shortcuts whose app is installed, enabled and has a TV (or phone) launch entry. */
+    /** Return only installed, enabled apps that currently have a launch entry. */
     @JavascriptInterface
     public String installedApps() {
         JSONArray out = new JSONArray();
+        discoveredCinemaPackages.clear();
         try {
             for (String[] app : APPS) {
+                if (app.length == 3) {
+                    addCinemaIfInstalled(out, app);
+                    continue;
+                }
                 for (int i = 3; i < app.length; i++) {
                     if (launchIntent(app[i]) == null) continue;
-                    out.put(new JSONObject().put("name", app[0]).put("hint", app[1]).put("mark", app[2]).put("id", app[i]));
+                    out.put(new JSONObject().put("name", app[0]).put("hint", app[1])
+                            .put("mark", app[2]).put("id", app[i]));
                     break;
                 }
             }
-            if (settingsIntent() != null) {
-                out.put(new JSONObject().put("name", "Settings").put("hint", "Fire TV network, display, apps")
-                        .put("mark", "⚙").put("id", "settings"));
-            }
         } catch (JSONException ignored) {
-            // values are plain strings; cannot happen
+            // Values are plain strings; cannot happen.
         }
         return out.toString();
     }
 
-    /** Opens a listed app. False if it isn't listed, isn't installed any more, or won't start. */
+    /** Return all installed, enabled, launchable apps for the separate All Apps view. */
+    @JavascriptInterface
+    public String allApps() {
+        JSONArray out = new JSONArray();
+        discoveredAllPackages.clear();
+        Map<String, String> packages = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        collectPackages(packages.keySet(), new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER));
+        collectPackages(packages.keySet(), new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER));
+        try {
+            for (String pkg : packages.keySet()) {
+                if (activity.getPackageName().equals(pkg)) continue;
+                Intent launch = launchIntent(pkg);
+                if (launch == null) continue;
+                String label = applicationLabel(pkg);
+                discoveredAllPackages.add(pkg);
+                out.put(new JSONObject().put("name", label).put("hint", "Installed app")
+                        .put("mark", markFor(label)).put("id", pkg));
+            }
+        } catch (JSONException ignored) {
+            // Values are plain strings; cannot happen.
+        }
+        return out.toString();
+    }
+
+    /** Open an app shown by either app list. False if it is no longer launchable. */
     @JavascriptInterface
     public boolean launch(String id) {
-        Intent intent = "settings".equals(id) ? settingsIntent() : listed(id) ? launchIntent(id) : null;
+        Intent intent;
+        if (id != null && (discoveredCinemaPackages.contains(id) || discoveredAllPackages.contains(id))) {
+            intent = launchIntent(id);
+        } else {
+            intent = listed(id) ? launchIntent(id) : null;
+        }
         if (intent == null) return false;
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
@@ -79,8 +109,50 @@ final class AppBridge {
         activity.runOnUiThread(activity::showKeyboard);
     }
 
+    private void addCinemaIfInstalled(JSONArray out, String[] app) throws JSONException {
+        Intent leanback = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
+        Intent launcher = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
+        Set<String> candidates = new HashSet<>();
+        collectPackages(candidates, leanback);
+        collectPackages(candidates, launcher);
+        for (String pkg : candidates) {
+            String normalized = applicationLabel(pkg).toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
+            if (!normalized.equals("cinemahq") && !normalized.startsWith("cinemahq")) continue;
+            if (launchIntent(pkg) == null) continue;
+            discoveredCinemaPackages.add(pkg);
+            out.put(new JSONObject().put("name", app[0]).put("hint", app[1])
+                    .put("mark", app[2]).put("id", pkg));
+            return;
+        }
+    }
+
+    private void collectPackages(Set<String> out, Intent query) {
+        for (ResolveInfo info : pm.queryIntentActivities(query, 0)) {
+            if (info.activityInfo != null && info.activityInfo.packageName != null) {
+                out.add(info.activityInfo.packageName);
+            }
+        }
+    }
+
+    private String applicationLabel(String pkg) {
+        try {
+            ApplicationInfo info = pm.getApplicationInfo(pkg, 0);
+            return String.valueOf(pm.getApplicationLabel(info));
+        } catch (PackageManager.NameNotFoundException e) {
+            return pkg;
+        }
+    }
+
+    private static String markFor(String label) {
+        String clean = label == null ? "" : label.trim();
+        return clean.isEmpty() ? "•" : clean.substring(0, 1).toUpperCase(Locale.ROOT);
+    }
+
     private static boolean listed(String id) {
-        for (String[] app : APPS) for (int i = 3; i < app.length; i++) if (app[i].equals(id)) return true;
+        if (id == null) return false;
+        for (String[] app : APPS) {
+            for (int i = 3; i < app.length; i++) if (app[i].equals(id)) return true;
+        }
         return false;
     }
 
@@ -91,12 +163,7 @@ final class AppBridge {
         } catch (PackageManager.NameNotFoundException e) {
             return null;
         }
-        Intent i = pm.getLeanbackLaunchIntentForPackage(pkg);
-        return i != null ? i : pm.getLaunchIntentForPackage(pkg);
-    }
-
-    private Intent settingsIntent() {
-        Intent i = new Intent(android.provider.Settings.ACTION_SETTINGS);
-        return i.resolveActivity(pm) != null ? i : null;
+        Intent intent = pm.getLeanbackLaunchIntentForPackage(pkg);
+        return intent != null ? intent : pm.getLaunchIntentForPackage(pkg);
     }
 }
