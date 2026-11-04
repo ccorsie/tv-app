@@ -13,7 +13,7 @@ Cam's TV home screen for the Fire TV Stick 4K Plus (AFTMA08C15, Fire OS 8.1.8.5)
 - Screensaver: after the idle delay (10 min by default), the screen shows only a bouncing CAM'S TV wordmark on the same espresso/champagne palette; no clock, weather or help text. An original local jazz/chill-house loop starts automatically and can be muted or disabled in Home Settings.
 - Remote: D-pad moves focus; OK activates, toggles a checkbox, steps through a dropdown, or opens the keyboard on a
   text field; Back closes a panel or returns to the main screen; Menu opens Home Settings.
-- TV Input: explains that the app can't switch the LG's inputs (see below).
+- Fire TV Settings: the home-screen shortcut opens the device settings using the standard Android settings intent.
 
 Fonts (DM Sans, Manrope; SIL OFL), the QR library and the audio loop are bundled. Network access is used for Open-Meteo weather and read-only Glances data on the LAN.
 

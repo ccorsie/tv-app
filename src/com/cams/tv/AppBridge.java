@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 
 import org.json.JSONArray;
@@ -102,6 +103,17 @@ final class AppBridge {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
             activity.startActivity(intent);
+            return true;
+        } catch (ActivityNotFoundException | SecurityException e) {
+            return false;
+        }
+    }
+
+    /** Open the device Settings app when the Fire TV exposes the standard Android settings intent. */
+    @JavascriptInterface
+    public boolean openFireTvSettings() {
+        try {
+            activity.startActivity(new Intent(Settings.ACTION_SETTINGS));
             return true;
         } catch (ActivityNotFoundException | SecurityException e) {
             return false;
