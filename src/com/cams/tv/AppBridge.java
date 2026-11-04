@@ -66,15 +66,19 @@ final class AppBridge {
     public String allApps() {
         JSONArray out = new JSONArray();
         discoveredAllPackages.clear();
-        Map<String, String> packages = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
-        collectPackages(packages.keySet(), new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER));
-        collectPackages(packages.keySet(), new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER));
+        // A map's keySet() can't be added to, so collect into a set, then sort by label (package breaks ties).
+        Set<String> packages = new HashSet<>();
+        collectPackages(packages, new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER));
+        collectPackages(packages, new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER));
+        Map<String, String> byLabel = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        for (String pkg : packages) {
+            if (activity.getPackageName().equals(pkg) || launchIntent(pkg) == null) continue;
+            byLabel.put(applicationLabel(pkg) + "\u0000" + pkg, pkg);
+        }
         try {
-            for (String pkg : packages.keySet()) {
-                if (activity.getPackageName().equals(pkg)) continue;
-                Intent launch = launchIntent(pkg);
-                if (launch == null) continue;
-                String label = applicationLabel(pkg);
+            for (Map.Entry<String, String> entry : byLabel.entrySet()) {
+                String pkg = entry.getValue();
+                String label = entry.getKey().substring(0, entry.getKey().indexOf('\u0000'));
                 discoveredAllPackages.add(pkg);
                 out.put(new JSONObject().put("name", label).put("hint", "Installed app")
                         .put("mark", markFor(label)).put("id", pkg));

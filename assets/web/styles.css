@@ -62,3 +62,6 @@ dialog{background:linear-gradient(145deg,#211711,#120e0b);border-color:rgba(216,
 .retro-knobs{width:14px;display:flex;flex-direction:column;align-items:center;gap:8px;margin-left:9px}.retro-knobs i{display:block;width:7px;height:7px;border:1px solid var(--logo-color,#a17d53);border-radius:50%;background:#3a281a}
 @media(max-width:700px){.app-heading-actions{gap:5px}.app-heading-actions .back-button{padding:8px}.dvd-logo{transform:scale(.82);transform-origin:top left}}
 @media(prefers-reduced-motion:reduce){.dvd-logo{box-shadow:none}}
+/* All Apps: a fixed 5-column grid that scrolls, whatever the number of apps (renderAppCards sizes --cols for the short shortcut row). */
+.all-app-grid.many,.all-app-grid.rows{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.all-app-grid .app-name{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
