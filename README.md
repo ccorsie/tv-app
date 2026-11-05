@@ -7,6 +7,7 @@ Cam's TV home screen for the Fire TV Stick 4K Plus (AFTMA08C15, Fire OS 8.1.8.5)
 ## What's in it
 
 - Main screen: a minimal, Apple-inspired layout in espresso brown, cream and champagne, with clock, date and Aberdeen weather (Open-Meteo, every 15 min). A subtle home-server status opens the dashboard; Now Playing reopens the last app you used. Down → apps; Up / Back → main screen.
+- Fire TV Settings: an icon-only home control opens device Settings when available.
 - Apps shown below the main screen: installed package icons appear in a clean TV-style grid. Select an app to open it; press and hold to add or remove it from favourites.
 - Wi-Fi QR: opens a fixed QR for the saved network immediately. The code is generated on the TV with bundled qrcodejs; network fields are not editable in the app, and nothing is sent to a server. Anyone who scans the code can join the network.
 - Cams Server: read-only Glances API at http://192.168.0.17:61208, refreshed every 10 seconds. It reads CPU, memory, root storage, uptime, system identity and container statuses with GET requests; it does not query the process list or make changes. The page has a manual refresh, last successful update time and a clear offline or authentication message. Cleartext traffic is allowed only to this server IP. Live access still needs verification on the Fire Stick.

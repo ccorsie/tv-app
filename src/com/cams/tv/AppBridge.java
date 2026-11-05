@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -112,6 +113,17 @@ final class AppBridge {
     }
 
     
+
+    /** Open the standard device Settings screen exposed by Fire TV. */
+    @JavascriptInterface
+    public boolean openFireTvSettings() {
+        try {
+            activity.startActivity(new Intent(Settings.ACTION_SETTINGS));
+            return true;
+        } catch (ActivityNotFoundException | SecurityException e) {
+            return false;
+        }
+    }
 
     @JavascriptInterface
     public void showKeyboard() {
